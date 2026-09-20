@@ -1,0 +1,6 @@
+{
+  "name": "okDriver CCTV Intelligence Platform",
+  "description": "Unified CCTV Monitoring, AI Video Analytics, ANPR Watchlist Matching, GIS Tracking, and Real-Time Alert System for Gujarat Police Hackathon 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
