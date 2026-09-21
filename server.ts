@@ -14,8 +14,7 @@ import {
   User,
 } from './src/types.ts';
 
-const DEFAULT_PORT = Number(process.env.PORT || 3000);
-const MAX_PORT_RETRIES = 10;
+const PORT = 3000;
 const DUPLICATE_SUPPRESSION_WINDOW_SEC = 60;
 
 // In-Memory Data Store (Postgres Model representation)
@@ -1000,30 +999,10 @@ async function startServer() {
     });
   }
 
-  const portToUse = DEFAULT_PORT;
-  let port = portToUse;
-
-  const listenOnAvailablePort = () => {
-    server.removeAllListeners('error');
-    server.once('error', (err: NodeJS.ErrnoException) => {
-      if (err.code === 'EADDRINUSE' && port < portToUse + MAX_PORT_RETRIES) {
-        port += 1;
-        console.warn(`Port ${port - 1} is busy. Retrying on port ${port}...`);
-        listenOnAvailablePort();
-        return;
-      }
-
-      console.error('Fatal server startup error:', err);
-      process.exit(1);
-    });
-
-    server.listen(port, '0.0.0.0', () => {
-      console.log(`okDriver CCTV Platform server running on http://0.0.0.0:${port}`);
-      console.log(`WebSocket dashboard endpoint ready at ws://0.0.0.0:${port}/ws/dashboard`);
-    });
-  };
-
-  listenOnAvailablePort();
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`okDriver CCTV Platform server running on http://0.0.0.0:${PORT}`);
+    console.log(`WebSocket dashboard endpoint ready at ws://0.0.0.0:${PORT}/ws/dashboard`);
+  });
 }
 
 startServer().catch((err) => {
